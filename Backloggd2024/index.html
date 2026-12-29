@@ -11,35 +11,35 @@ entries = []
 current_month_year = <span class=hljs-string >&quot;&quot;</span>
 
 <span class=hljs-comment ># Iterar sobre cada bloque de entrada del diario</span>
-<span class=hljs-keyword >for</span> journal_entry <span class=hljs-keyword >in</span> soup.find_all(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;journal_entry&#x27;</span>):
+<span class=hljs-keyword >for</span> journal_entry <span class=hljs-keyword >in</span> soup.<span class="hljs-title function_ invoke__">find_all</span>(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;journal_entry&#x27;</span>):
     <span class=hljs-comment ># Actualizar el mes y año si el bloque contiene el encabezado</span>
-    header = journal_entry.find(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;month-year-date&#x27;</span>)
+    header = journal_entry.<span class="hljs-title function_ invoke__">find</span>(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;month-year-date&#x27;</span>)
     <span class=hljs-keyword >if</span> header:
-        header_text = header.get_text(strip=<span class=hljs-literal >True</span>)
+        header_text = header.<span class="hljs-title function_ invoke__">get_text</span>(strip=<span class=hljs-literal >True</span>)
         <span class=hljs-keyword >if</span> header_text:
             current_month_year = header_text  <span class=hljs-comment ># Ejemplo: &quot;December, 2024&quot;</span>
 
     <span class=hljs-comment ># Buscar cada resultado individual dentro del bloque</span>
-    <span class=hljs-keyword >for</span> result <span class=hljs-keyword >in</span> journal_entry.find_all(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;result&#x27;</span>):
+    <span class=hljs-keyword >for</span> result <span class=hljs-keyword >in</span> journal_entry.<span class="hljs-title function_ invoke__">find_all</span>(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;result&#x27;</span>):
         <span class=hljs-comment ># Extraer el día de la fecha</span>
-        day_tag = result.find(<span class=hljs-string >&#x27;h4&#x27;</span>, class_=<span class=hljs-string >&#x27;date-day&#x27;</span>)
-        day = day_tag.get_text(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> day_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
+        day_tag = result.<span class="hljs-title function_ invoke__">find</span>(<span class=hljs-string >&#x27;h4&#x27;</span>, class_=<span class=hljs-string >&#x27;date-day&#x27;</span>)
+        day = day_tag.<span class="hljs-title function_ invoke__">get_text</span>(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> day_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
         <span class=hljs-comment ># Por si el día está vacío o marcado como &quot;invisible&quot;</span>
-        day_text = day <span class=hljs-keyword >if</span> day <span class=hljs-keyword >and</span> <span class=hljs-string >&quot;invisible&quot;</span> <span class=hljs-keyword >not</span> <span class=hljs-keyword >in</span> day_tag.get(<span class=hljs-string >&#x27;class&#x27;</span>, []) <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
+        day_text = day <span class=hljs-keyword >if</span> day <span class=hljs-keyword >and</span> <span class=hljs-string >&quot;invisible&quot;</span> <span class=hljs-keyword >not</span> <span class=hljs-keyword >in</span> day_tag.<span class="hljs-title function_ invoke__">get</span>(<span class=hljs-string >&#x27;class&#x27;</span>, []) <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
 
         <span class=hljs-comment ># Extraer nombre</span>
-        game_tag = result.find(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;game-name&#x27;</span>)
-        game_name = game_tag.get_text(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> game_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
+        game_tag = result.<span class="hljs-title function_ invoke__">find</span>(<span class=hljs-string >&#x27;div&#x27;</span>, class_=<span class=hljs-string >&#x27;game-name&#x27;</span>)
+        game_name = game_tag.<span class="hljs-title function_ invoke__">get_text</span>(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> game_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
 
         <span class=hljs-comment ># Extraer la duración de la sesión</span>
-        time_tag = result.find(<span class=hljs-string >&#x27;p&#x27;</span>, class_=<span class=hljs-string >&#x27;journal-time&#x27;</span>)
-        duration = time_tag.get_text(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> time_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
+        time_tag = result.<span class="hljs-title function_ invoke__">find</span>(<span class=hljs-string >&#x27;p&#x27;</span>, class_=<span class=hljs-string >&#x27;journal-time&#x27;</span>)
+        duration = time_tag.<span class="hljs-title function_ invoke__">get_text</span>(strip=<span class=hljs-literal >True</span>) <span class=hljs-keyword >if</span> time_tag <span class=hljs-keyword >else</span> <span class=hljs-string >&quot;&quot;</span>
 
         <span class=hljs-comment ># Combinar el día con el encabezado de mes/año</span>
-        full_date = <span class=hljs-string >f&quot;<span class=hljs-subst >{day_text}</span> <span class=hljs-subst >{current_month_year}</span>&quot;</span>.strip()
+        full_date = <span class=hljs-string >f&quot;<span class=hljs-subst >{day_text}</span> <span class=hljs-subst >{current_month_year}</span>&quot;</span>.<span class="hljs-title function_ invoke__">strip</span>()
 
         <span class=hljs-comment ># Agregar los datos a la lista</span>
-        entries.append({
+        entries.<span class="hljs-title function_ invoke__">append</span>({
             <span class=hljs-string >&#x27;fecha&#x27;</span>: full_date,
             <span class=hljs-string >&#x27;nombre&#x27;</span>: game_name,
             <span class=hljs-string >&#x27;duracion&#x27;</span>: duration
@@ -48,16 +48,16 @@ current_month_year = <span class=hljs-string >&quot;&quot;</span>
 <span class=hljs-comment ># Guardar la información extraída en un archivo CSV</span>
 <span class=hljs-keyword >with</span> <span class=hljs-built_in >open</span>(<span class=hljs-string >&#x27;journal.csv&#x27;</span>, <span class=hljs-string >&#x27;w&#x27;</span>, newline=<span class=hljs-string >&#x27;&#x27;</span>, encoding=<span class=hljs-string >&#x27;utf-8&#x27;</span>) <span class=hljs-keyword >as</span> csvfile:
     fieldnames = [<span class=hljs-string >&#x27;fecha&#x27;</span>, <span class=hljs-string >&#x27;nombre&#x27;</span>, <span class=hljs-string >&#x27;duracion&#x27;</span>]
-    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+    writer = csv.<span class="hljs-title function_ invoke__">DictWriter</span>(csvfile, fieldnames=fieldnames)
 
-    writer.writeheader()
+    writer.<span class="hljs-title function_ invoke__">writeheader</span>()
     <span class=hljs-keyword >for</span> entry <span class=hljs-keyword >in</span> entries:
-        writer.writerow(entry)
+        writer.<span class="hljs-title function_ invoke__">writerow</span>(entry)
 
 <span class=hljs-built_in >print</span>(<span class=hljs-string >&quot;Datos exportados exitosamente a journal.csv&quot;</span>)
 
 <span class=hljs-keyword >from</span> google.colab <span class=hljs-keyword >import</span> files
-files.download(<span class=hljs-string >&#x27;journal.csv&#x27;</span>)
+files.<span class="hljs-title function_ invoke__">download</span>(<span class=hljs-string >&#x27;journal.csv&#x27;</span>)
   </code></pre> </details> <p>En la quinta línea sustituí <code>00.html</code> por el nombre correcto del archivo. Las últimas dos líneas es porque lo ejecuté en Google Colab y quería que descargara automáticamente el CSV en lugar de guardarlo en la sesión de Colab.</p> <p>Obtuve doce CSVs con la información de todas mis sesiones de juego registradas en Backloggd durante 2024. Cada CSV lucía así:</p> <pre><code class="julia hljs"><span class=hljs-comment >## # A tibble: 6 × 3</span>
 <span class=hljs-comment >##   fecha             nombre                                            duracion</span>
 <span class=hljs-comment >##   &lt;chr&gt;             &lt;chr&gt;                                             &lt;chr&gt;   </span>
@@ -285,7 +285,7 @@ cat<span class=hljs-punctuation >(</span><span class=hljs-string >&quot;Tiempo t
 
 </ul>
 <div class=page-foot >
-    <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> Σlfofrit. Last modified: October 26, 2026.
+    <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> Σlfofrit. Last modified: December 29, 2026.
     Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a> and the <a href="https://julialang.org">Julia programming language</a>.
 </div>
 </div>

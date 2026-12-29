@@ -8,7 +8,7 @@
 <span class=hljs-keyword >import</span> kagglehub
 
 <span class=hljs-comment ># Datos</span>
-path = kagglehub.dataset_download(<span class=hljs-string >&quot;swordey/handwritten-tengwar-letters&quot;</span>)
+path = kagglehub.<span class="hljs-title function_ invoke__">dataset_download</span>(<span class=hljs-string >&quot;swordey/handwritten-tengwar-letters&quot;</span>)
 <span class=hljs-built_in >print</span>(<span class=hljs-string >&quot;Path to dataset files:&quot;</span>, path)</code></pre> <h3 id="rotar_imágenes"><a href="#rotar_imágenes" class=header-anchor >Rotar imágenes</a></h3> <p>Esto con el motivo de ampliar las muestras de nuesto dataset de entenamiento.</p> <pre><code class="python hljs"><span class=hljs-comment ># Define the path to your image data directory</span>
 data_dir = <span class=hljs-string >&quot;/root/.cache/kagglehub/datasets/swordey/handwritten-tengwar-letters/versions/4/tengwar/train&quot;</span>
 
@@ -24,37 +24,37 @@ datagen = ImageDataGenerator(
 )
 
 <span class=hljs-comment ># Create the image data generator</span>
-train_generator = datagen.flow_from_directory(
+train_generator = datagen.<span class="hljs-title function_ invoke__">flow_from_directory</span>(
     data_dir,  <span class=hljs-comment ># Replace with your actual dataset directory</span>
     target_size=(<span class=hljs-number >64</span>, <span class=hljs-number >64</span>),  <span class=hljs-comment ># Resize images to 64x64</span>
     batch_size=<span class=hljs-number >32</span>,
     class_mode=<span class=hljs-string >&#x27;categorical&#x27;</span>  <span class=hljs-comment ># Assuming you have multiple classes</span>
 )</code></pre> <h2 id=modelo ><a href="#modelo" class=header-anchor >Modelo</a></h2> <h3 id="parámetros"><a href="#parámetros" class=header-anchor >Parámetros</a></h3> <pre><code class="python hljs"><span class=hljs-comment ># Example model (replace with your own model architecture)</span>
-model = keras.Sequential([
-    keras.layers.Conv2D(<span class=hljs-number >32</span>, (<span class=hljs-number >3</span>, <span class=hljs-number >3</span>), activation=<span class=hljs-string >&#x27;relu&#x27;</span>, input_shape=(<span class=hljs-number >64</span>, <span class=hljs-number >64</span>, <span class=hljs-number >1</span>)),
-    keras.layers.MaxPooling2D((<span class=hljs-number >2</span>, <span class=hljs-number >2</span>)),
-    keras.layers.Conv2D(<span class=hljs-number >64</span>, (<span class=hljs-number >3</span>, <span class=hljs-number >3</span>), activation=<span class=hljs-string >&#x27;relu&#x27;</span>),
-    keras.layers.MaxPooling2D((<span class=hljs-number >2</span>, <span class=hljs-number >2</span>)),
-    keras.layers.Flatten(),
-    keras.layers.Dense(<span class=hljs-number >128</span>, activation=<span class=hljs-string >&#x27;relu&#x27;</span>),
-    keras.layers.Dense(<span class=hljs-number >26</span>, activation=<span class=hljs-string >&#x27;softmax&#x27;</span>)
+model = keras.<span class="hljs-title function_ invoke__">Sequential</span>([
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">Conv2D</span>(<span class=hljs-number >32</span>, (<span class=hljs-number >3</span>, <span class=hljs-number >3</span>), activation=<span class=hljs-string >&#x27;relu&#x27;</span>, input_shape=(<span class=hljs-number >64</span>, <span class=hljs-number >64</span>, <span class=hljs-number >1</span>)),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">MaxPooling2D</span>((<span class=hljs-number >2</span>, <span class=hljs-number >2</span>)),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">Conv2D</span>(<span class=hljs-number >64</span>, (<span class=hljs-number >3</span>, <span class=hljs-number >3</span>), activation=<span class=hljs-string >&#x27;relu&#x27;</span>),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">MaxPooling2D</span>((<span class=hljs-number >2</span>, <span class=hljs-number >2</span>)),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">Flatten</span>(),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">Dense</span>(<span class=hljs-number >128</span>, activation=<span class=hljs-string >&#x27;relu&#x27;</span>),
+    keras.<span class=hljs-property >layers</span>.<span class="hljs-title function_ invoke__">Dense</span>(<span class=hljs-number >26</span>, activation=<span class=hljs-string >&#x27;softmax&#x27;</span>)
 ])</code></pre> <h3 id="compilación"><a href="#compilación" class=header-anchor >Compilación</a></h3> <pre><code class="python hljs"><span class=hljs-comment ># Compile the model</span>
-model.<span class=hljs-built_in >compile</span>(optimizer=<span class=hljs-string >&#x27;adam&#x27;</span>,
+model.<span class="hljs-title function_ invoke__">compile</span>(optimizer=<span class=hljs-string >&#x27;adam&#x27;</span>,
               loss=<span class=hljs-string >&#x27;categorical_crossentropy&#x27;</span>,
               metrics=[<span class=hljs-string >&#x27;accuracy&#x27;</span>])
 
 <span class=hljs-comment ># Train the model</span>
-model.fit(train_generator, epochs=<span class=hljs-number >600</span>)  <span class=hljs-comment ># Adjust the number of epochs as needed</span>
+model.<span class="hljs-title function_ invoke__">fit</span>(train_generator, epochs=<span class=hljs-number >600</span>)  <span class=hljs-comment ># Adjust the number of epochs as needed</span>
 
 <span class=hljs-comment ># Save the trained model</span>
-model.save(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)</code></pre> <h3 id="evaluación"><a href="#evaluación" class=header-anchor >Evaluación</a></h3> <pre><code class="python hljs"><span class=hljs-comment ># Load the saved model</span>
-model = keras.models.load_model(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)
+model.<span class="hljs-title function_ invoke__">save</span>(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)</code></pre> <h3 id="evaluación"><a href="#evaluación" class=header-anchor >Evaluación</a></h3> <pre><code class="python hljs"><span class=hljs-comment ># Load the saved model</span>
+model = keras.<span class=hljs-property >models</span>.<span class="hljs-title function_ invoke__">load_model</span>(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)
 
 <span class=hljs-comment ># Create a new ImageDataGenerator for the test data (without augmentation)</span>
 test_datagen = ImageDataGenerator(rescale=<span class=hljs-number >1.</span>/<span class=hljs-number >255</span>)  <span class=hljs-comment ># Rescale pixel values</span>
 
 <span class=hljs-comment ># Create a test generator</span>
-test_generator = test_datagen.flow_from_directory(
+test_generator = test_datagen.<span class="hljs-title function_ invoke__">flow_from_directory</span>(
     <span class=hljs-comment ># Replace with the path to your test data directory</span>
     <span class=hljs-string >&quot;/root/.cache/kagglehub/datasets/swordey/handwritten-tengwar-letters/versions/4/tengwar/test&quot;</span>,
     target_size=(<span class=hljs-number >64</span>, <span class=hljs-number >64</span>),
@@ -64,24 +64,24 @@ test_generator = test_datagen.flow_from_directory(
 )
 
 <span class=hljs-comment ># Evaluate the model on the test data</span>
-loss, accuracy = model.evaluate(test_generator)
+loss, accuracy = model.<span class="hljs-title function_ invoke__">evaluate</span>(test_generator)
 <span class=hljs-built_in >print</span>(<span class=hljs-string >f&quot;Test Loss: <span class=hljs-subst >{loss}</span>&quot;</span>)
 <span class=hljs-built_in >print</span>(<span class=hljs-string >f&quot;Test Accuracy: <span class=hljs-subst >{accuracy}</span>&quot;</span>)
 
 <span class=hljs-comment ># Get predictions</span>
-predictions = model.predict(test_generator)
+predictions = model.<span class="hljs-title function_ invoke__">predict</span>(test_generator)
 
 <span class=hljs-comment ># Get true labels (assuming your test generator has class_indices)</span>
-true_labels = test_generator.classes
+true_labels = test_generator.<span class=hljs-property >classes</span>
 
 <span class=hljs-comment ># Get class indices mapping</span>
-class_indices = test_generator.class_indices
+class_indices = test_generator.<span class=hljs-property >class_indices</span>
 
 <span class=hljs-comment ># Invert the class indices dictionary to map indices back to class labels</span>
-inverted_class_indices = <span class=hljs-built_in >dict</span>((v,k) <span class=hljs-keyword >for</span> k,v <span class=hljs-keyword >in</span> class_indices.items())
+inverted_class_indices = <span class=hljs-built_in >dict</span>((v,k) <span class=hljs-keyword >for</span> k,v <span class=hljs-keyword >in</span> class_indices.<span class="hljs-title function_ invoke__">items</span>())
 
 <span class=hljs-comment ># Convert predicted probabilities to class labels</span>
-predicted_labels = np.argmax(predictions, axis=<span class=hljs-number >1</span>)
+predicted_labels = np.<span class="hljs-title function_ invoke__">argmax</span>(predictions, axis=<span class=hljs-number >1</span>)
 
 <span class=hljs-comment ># Convert numerical labels back to original class labels</span>
 predicted_labels = [inverted_class_indices[label] <span class=hljs-keyword >for</span> label <span class=hljs-keyword >in</span> predicted_labels]
@@ -92,34 +92,34 @@ true_labels = [inverted_class_indices[label] <span class=hljs-keyword >for</span
 
 <span class=hljs-built_in >print</span>(classification_report(true_labels, predicted_labels))
 <span class=hljs-built_in >print</span>(confusion_matrix(true_labels, predicted_labels))</code></pre> <h3 id=identificar_letras ><a href="#identificar_letras" class=header-anchor >Identificar letras</a></h3> <pre><code class="python hljs"><span class=hljs-keyword >import</span> string
-class_mapping = {i: letter <span class=hljs-keyword >for</span> i, letter <span class=hljs-keyword >in</span> <span class=hljs-built_in >enumerate</span>(string.ascii_uppercase)}
+class_mapping = {i: letter <span class=hljs-keyword >for</span> i, letter <span class=hljs-keyword >in</span> <span class=hljs-built_in >enumerate</span>(string.<span class=hljs-property >ascii_uppercase</span>)}
 
 <span class=hljs-comment ># Load the saved model</span>
-model = keras.models.load_model(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)
+model = keras.<span class=hljs-property >models</span>.<span class="hljs-title function_ invoke__">load_model</span>(<span class=hljs-string >&quot;tengwar_model.h5&quot;</span>)
 
 <span class=hljs-comment ># Function to preprocess the image</span>
 <span class=hljs-keyword >def</span> <span class="hljs-title function_">preprocess_image</span>(<span class=hljs-params >image_path</span>):
-    img = cv2.imread(image_path)
-    img = cv2.resize(img, (<span class=hljs-number >64</span>, <span class=hljs-number >64</span>))  <span class=hljs-comment ># Resize to match the model&#x27;s input size</span>
+    img = cv2.<span class="hljs-title function_ invoke__">imread</span>(image_path)
+    img = cv2.<span class="hljs-title function_ invoke__">resize</span>(img, (<span class=hljs-number >64</span>, <span class=hljs-number >64</span>))  <span class=hljs-comment ># Resize to match the model&#x27;s input size</span>
     img = img / <span class=hljs-number >255.0</span>  <span class=hljs-comment ># Normalize pixel values</span>
-    img = np.expand_dims(img, axis=<span class=hljs-number >0</span>)  <span class=hljs-comment ># Add batch dimension</span>
+    img = np.<span class="hljs-title function_ invoke__">expand_dims</span>(img, axis=<span class=hljs-number >0</span>)  <span class=hljs-comment ># Add batch dimension</span>
     <span class=hljs-keyword >return</span> img
 
 <span class=hljs-comment ># Upload the image</span>
-uploaded = files.upload()
+uploaded = files.<span class="hljs-title function_ invoke__">upload</span>()
 
-<span class=hljs-keyword >for</span> fn <span class=hljs-keyword >in</span> uploaded.keys():
+<span class=hljs-keyword >for</span> fn <span class=hljs-keyword >in</span> uploaded.<span class="hljs-title function_ invoke__">keys</span>():
     <span class=hljs-comment ># Preprocess the uploaded image</span>
     img = preprocess_image(fn)
 
     <span class=hljs-comment ># Make a prediction</span>
-    prediction = model.predict(img)
-    predicted_class = np.argmax(prediction)
+    prediction = model.<span class="hljs-title function_ invoke__">predict</span>(img)
+    predicted_class = np.<span class="hljs-title function_ invoke__">argmax</span>(prediction)
 
     <span class=hljs-comment ># Assuming you have a mapping from class index to Tengwar letter</span>
     <span class=hljs-comment ># Replace this with your actual mapping</span>
-    class_indices = test_generator.class_indices <span class=hljs-comment >#class_mapping #list(string.ascii_uppercase)</span>
+    class_indices = test_generator.<span class=hljs-property >class_indices</span> <span class=hljs-comment >#class_mapping #list(string.ascii_uppercase)</span>
 
-    predicted_letter = class_indices.get(predicted_class, <span class=hljs-string >&quot;Unknown&quot;</span>)
+    predicted_letter = class_indices.<span class="hljs-title function_ invoke__">get</span>(predicted_class, <span class=hljs-string >&quot;Unknown&quot;</span>)
 
-    <span class=hljs-built_in >print</span>(<span class=hljs-string >f&quot;The predicted Tengwar letter for <span class=hljs-subst >{fn}</span> is: <span class=hljs-subst >{predicted_letter}</span>&quot;</span>)</code></pre> <h2 id=resultados ><a href="#resultados" class=header-anchor >Resultados</a></h2> <p>Malas noticias. No funcionó. Culpo a la mala calidad de los datos de entrenamiento, así como su escasez.</p> <div class=page-foot > <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> Σlfofrit. Last modified: October 26, 2026. Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a> and the <a href="https://julialang.org">Julia programming language</a>. </div> </div> </div> </div> <div class=page__footer > <footer> <div class=page__footer-follow > <ul class=social-icons > <li><strong>Follow:</strong> <li><a href="https://bsky.app/profile/elfofrit.com" rel="nofollow noopener noreferrer"><i class="fa-brands fa-bluesky"></i> Bluesky</a> <li><a href="https://www.instagram.com/elfofrit" rel="nofollow noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a> <li><a href="https://www.youtube.com/@elfofrit" rel="nofollow noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a> </ul> </div> <div class=page__footer-copyright >&copy; Σlfofrit. Powered by <a href="https://github.com/tlienart/Franklin.jl">Franklin</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel=nofollow >Minimal Mistakes</a>.</div> </footer> </div> <script src="/libs/minimal-mistakes/main.min.js"></script> <script defer src="https://use.fontawesome.com/releases/v6.5.2/js/all.js"></script> <script src="/libs/highlight/highlight.min.js"></script> <script>hljs.highlightAll();hljs.configure({tabReplace: ' '});</script>
+    <span class=hljs-built_in >print</span>(<span class=hljs-string >f&quot;The predicted Tengwar letter for <span class=hljs-subst >{fn}</span> is: <span class=hljs-subst >{predicted_letter}</span>&quot;</span>)</code></pre> <h2 id=resultados ><a href="#resultados" class=header-anchor >Resultados</a></h2> <p>Malas noticias. No funcionó. Culpo a la mala calidad de los datos de entrenamiento, así como su escasez.</p> <div class=page-foot > <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> Σlfofrit. Last modified: December 29, 2026. Website built with <a href="https://github.com/tlienart/Franklin.jl">Franklin.jl</a> and the <a href="https://julialang.org">Julia programming language</a>. </div> </div> </div> </div> <div class=page__footer > <footer> <div class=page__footer-follow > <ul class=social-icons > <li><strong>Follow:</strong> <li><a href="https://bsky.app/profile/elfofrit.com" rel="nofollow noopener noreferrer"><i class="fa-brands fa-bluesky"></i> Bluesky</a> <li><a href="https://www.instagram.com/elfofrit" rel="nofollow noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a> <li><a href="https://www.youtube.com/@elfofrit" rel="nofollow noopener noreferrer"><i class="fa-brands fa-youtube"></i> YouTube</a> </ul> </div> <div class=page__footer-copyright >&copy; Σlfofrit. Powered by <a href="https://github.com/tlienart/Franklin.jl">Franklin</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel=nofollow >Minimal Mistakes</a>.</div> </footer> </div> <script src="/libs/minimal-mistakes/main.min.js"></script> <script defer src="https://use.fontawesome.com/releases/v6.5.2/js/all.js"></script> <script src="/libs/highlight/highlight.min.js"></script> <script>hljs.highlightAll();hljs.configure({tabReplace: ' '});</script>
